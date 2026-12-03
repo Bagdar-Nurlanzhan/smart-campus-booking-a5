@@ -63,6 +63,7 @@ Not executed: mobile viewport, browsers other than Chrome, CI (none exists).
 PR #3 (merged 2026-12-03T09:50:42Z, merge commit `03d215d`): description with problem, files, test evidence, risks, before/after screenshots. Review request to a teammate: **not possible** (no teammate).
 - **Review 1 (peer-style, AI):** 6 inline comments, decision approve-with-comments. Author response in the PR. Changes made: hint reworded (reproduced misleading case 570 -> 691), weak assertions strengthened, T27/T28 added, evidence script moved out of `scripts/`, sweep widened. Declined: `MAX_DURATION` constant. Re-review of the updated branch: **APPROVE**.
 - **Review 2 (AI, security / performance / tests, read-only):** 11 findings, each checked by the author; classification table is in the PR conversation. Result: 10 confirmed (of which 4 are "no finding" confirmations), 1 unverified timing. One claim from Review 1 is classified **unsupported** (`node_modules/.p13` "not covered by .gitignore": it is ignored by `.gitignore:9`).
+- **Review 3 (human, Task #06):** a teammate reviewed a follow-up test PR (Bagdar-Nurlanzhan/smart-campus-booking-a5#1): 2 substantive comments, both answered and fixed, decision **approve**. Full record in `docs/p13/TASK06_HUMAN_REVIEW.md`. This is the human-approval gate that PR #3 did not have.
 Nothing was accepted from an AI without checking it against code or a command.
 
 ## 7. Task 8: background-agent task
