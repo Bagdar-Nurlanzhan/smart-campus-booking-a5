@@ -7,7 +7,7 @@ The review was done in **both directions** between the two team members:
 | | PR | Author | Human reviewer | Decision |
 |---|---|---|---|---|
 | A | [BKJN1/smart-campus-booking-a5#9](https://github.com/BKJN1/smart-campus-booking-a5/pull/9) "Extract MAX_DURATION_MINUTES constant (#8)" | BKJN1 (Argin Bekezhan) | Bagdar-Nurlanzhan (Nurlanzhan Bagdar) | Approve, with written rationale |
-| B | [Bagdar-Nurlanzhan/smart-campus-booking-a5#1](https://github.com/Bagdar-Nurlanzhan/smart-campus-booking-a5/pull/1) "test: pin AC3-over-AC4 precedence and negative-start range check" | Bagdar-Nurlanzhan | BKJN1 | Approve (no written body, see gaps) |
+| B | [Bagdar-Nurlanzhan/smart-campus-booking-a5#1](https://github.com/Bagdar-Nurlanzhan/smart-campus-booking-a5/pull/1) "test: pin AC3-over-AC4 precedence and negative-start range check" | Bagdar-Nurlanzhan | BKJN1 | Approve, with written rationale (added in a second approving review) |
 
 AI assistance: Claude (Claude Sonnet 5.5, Claude Code) helped the authors; it was not a reviewer and posted no approval.
 
@@ -28,10 +28,10 @@ Commits reviewed: `0987fbe`, then `ab114b8` (after the author's fixes). Merge co
 | # | Step | Evidence |
 |---|---|---|
 | 1 | Read the diff and criteria | The PR description lists review criteria AC-1..AC-4 (tests only, 43 tests pass, lint and typecheck pass, expected strings come from the rules). The reviewer ran the branch locally. |
-| 2 | Behavior, security, readability, tests | Behavior and tests: 43 tests pass locally; swapping the blocked and overlap rules makes T29 fail (42 passed, 1 failed), so T29 protects the order. Readability: comment 2. Test quality: comment 1. **Security was not stated by the reviewer** (the PR changes tests only; the author noted "no product code changed"). |
+| 2 | Behavior, security, readability, tests | Behavior and tests: 43 tests pass locally; swapping the blocked and overlap rules makes T29 fail (42 passed, 1 failed), so T29 protects the order. Readability: comment 2. Test quality: comment 1. Security: not in the first review, stated in the second approving review ("no product code, dependency or input handling changed"). |
 | 3 | At least two substantive comments | Two inline comments (table below). |
 | 4 | Author answers and updates | Both answered in the PR; fixes pushed in `ab114b8`. |
-| 5 | Decision with justification | BKJN1 **approved** on `ab114b8` after the replies. The review itself has an empty body; the reasoning is in the first-pass summary and in the comments (for example "the test itself is good ... it really protects the order"). |
+| 5 | Decision with justification | BKJN1 **approved** on `ab114b8` after the replies (2026-12-03 18:02 UTC, empty body). At 18:13 UTC BKJN1 submitted a second approving review with the written justification: "Decision: Approve (on ab114b8)", behavior (tests-only, 43 pass, T29 fails when the rules are swapped), security, readability and tests (both comments fixed in `ab114b8`). |
 
 | # | Comment (reviewer) | Valid? | Author response and change |
 |---|---|---|---|
@@ -45,19 +45,17 @@ Verification after the merge: `npm run check` on `main` at `10d41c9`: lint, type
 | Criterion | PR #9 (A) | PR #1 (B) | Verdict |
 |---|---|---|---|
 | 1. Reviewer reads diff and criteria | covered | covered | covered |
-| 2. Behavior, security, readability, test coverage | all four named in the review body | behavior, readability, test coverage shown; **security not mentioned** | partly covered for B |
+| 2. Behavior, security, readability, test coverage | all four named in the review body | all four: behavior, readability, test coverage in the first review; security in the second approving review | covered |
 | 3. At least two substantive comments or questions | 2 inline, both led to a documented answer or change | 2 inline, one led to a code change, one to renames | covered |
 | 4. Author answers and updates the branch | 2 answers, commit `54a553a` | 2 answers, commit `ab114b8` | covered |
-| 5. Decision with justification | approve with a written rationale | approve, **empty review body**; justification only implied in comments | partly covered for B |
+| 5. Decision with justification | approve with a written rationale | approve with a written rationale (second approving review, 18:13 UTC; the first approval at 18:02 UTC had an empty body) | covered |
 
 Method: the review data was read from the public GitHub API (`/pulls/{n}/reviews`, `/pulls/{n}/comments`) and the PR pages, not from memory.
 
-### Gaps and how to close them
-1. **PR #1, step 5:** the approving review has no written justification. Fix (to be done by BKJN1 under their own account, nobody else can write it for them): add a comment on PR #1 stating the decision and why (for example: tests-only change, 43 tests pass, T29 fails when the rules are swapped, both comments resolved by `ab114b8`).
-2. **PR #1, step 2:** security was not stated. The same comment should add one line on security (test-only change, no product code, no dependency change). Until then, this record does not claim that the reviewer checked security for PR #1.
-3. Both gaps are in review B only; review A is complete. The task needs one complete review, so A fully satisfies it and B is an extra.
+### Gaps found and closed
+The first version of this check found two gaps in review B: the approval had an empty body (step 5) and security was not stated (step 2). BKJN1 closed both under their own account with a second approving review on PR #1 (2026-12-03 18:13 UTC), verified through the public API (`/pulls/1/reviews`, body length 351). Both reviews, A and B, now cover all five steps.
 
 ## Notes
 - A first copy of PR B was opened as BKJN1/smart-campus-booking-a5#10 and closed without merge; the review happened on the PR in this repository.
 - Not done on purpose: validation of the current time (0-1440), raised in comment B1 as a possible future rule.
-- The review threads of PR #1 are not marked "resolved" in the GitHub UI (both were answered); resolving them is the reviewer's click.
+- Whether the two review threads of PR #1 are marked "resolved" in the GitHub UI was not checked (it is not in the REST API); both were answered in the threads.
