@@ -9,7 +9,7 @@
 | Member | Role / contribution | Links |
 |---|---|---|
 | Argin Bekezhan (@BKJN1) | Owner and author of issues #1, #2, #8 and PRs #3, #9; replied to review comments, updated the branches, merged | Issues #1, #2, #8; PR #3; PR #9 |
-| Teammate (@Bagdar-Nurlanzhan) | **Human reviewer of PR #9**: approved with a written rationale and two inline comments (a question and a nit). Her GitHub profile shows no name, so only the login is used here | review on PR #9 |
+| Teammate (@Bagdar-Nurlanzhan) | **Human reviewer of PR #9**: approved with a written rationale and two inline comments (a question and a nit). Also **author** of the follow-up test PR Bagdar-Nurlanzhan/smart-campus-booking-a5#1 (commits `0987fbe`, `ab114b8`; merge `10d41c9`), reviewed by @BKJN1. Roles were rotated as the practice asks. Her GitHub profile shows no name, so only the login is used here | review on PR #9; PR #1 in her fork |
 | Claude (AI assistant, read-only sub-agents) | Helped with the implementation; the sub-agents reviewed **PR #3** | review comments on PR #3 |
 
 Honest notes:

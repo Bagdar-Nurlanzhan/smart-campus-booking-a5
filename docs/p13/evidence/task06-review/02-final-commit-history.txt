@@ -1,0 +1,26 @@
+$ git log --oneline --graph --decorate -15  (fork main, after PR #1 merge and docs)
+* 2348746 (HEAD -> main, fork/main) docs: close the two review gaps on PR #1 (written approval with security statement)
+* cc44040 docs: record both-direction Task #06 reviews and independent coverage check
+*   9e265bc Merge upstream main (PR #12 report of the PR #9 review) into fork main
+|\  
+| *   b7fc4e2 (origin/main, origin/HEAD) Merge pull request #12: report the human review of PR #9 (#11)
+| |\  
+| | * 8f4d072 docs: report the human review of PR #9 and the teammate's open PR #10 (#11)
+| |/  
+* | 8679443 docs: link Task #06 human review from REPORT.md
+* | b83c991 docs: record Task #06 human review (PR #1, approved) with evidence
+* |   10d41c9 Merge pull request #1 from Bagdar-Nurlanzhan/test/rule-order-and-range-boundaries
+|\ \  
+| |/  
+|/|   
+| * ab114b8 (fork/test/rule-order-and-range-boundaries, test/rule-order-and-range-boundaries) test: address review (drop now: -5 from T30, name rules in T29)
+| * 0987fbe test: pin AC3-over-AC4 precedence and negative-start range check
+* |   a91d374 Merge pull request #9: extract MAX_DURATION_MINUTES constant (#8)
+|\ \  
+| |/  
+|/|   
+| * 54a553a refactor: name the max-booking end time in a local variable (review of #9)
+| * bcdf0c8 docs: evidence for the MAX_DURATION_MINUTES refactor (#8)
+| * 47a4fa9 refactor: extract MAX_DURATION_MINUTES constant (#8)
+|/  
+* 031b96f (grafted) Merge pull request #7: correct Claude Code version in report (#6)

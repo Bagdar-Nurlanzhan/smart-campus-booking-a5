@@ -55,6 +55,28 @@ Method: the review data was read from the public GitHub API (`/pulls/{n}/reviews
 ### Gaps found and closed
 The first version of this check found two gaps in review B: the approval had an empty body (step 5) and security was not stated (step 2). BKJN1 closed both under their own account with a second approving review on PR #1 (2026-12-03 18:13 UTC), verified through the public API (`/pulls/1/reviews`, body length 351). Both reviews, A and B, now cover all five steps.
 
+## Check against the assignment PDF (Lesson 13, Practice work #13)
+
+Source: "Lesson 13 - Software Engineering - Practice 6.pdf", slides 16, 22, 23, 26, 27, 29, 30-32. Result of this check:
+
+| Slide | Requirement | Status | Where |
+|---|---|---|---|
+| 16 | One student authors, another independently reviews; rotate author and reviewer roles | done | PR #9 (BKJN1 author, Bagdar-Nurlanzhan reviewer), PR #1 in the fork (roles swapped) |
+| 22 (Task 5) | Request review from a teammate; do not self-approve | done | both PRs reviewed by the other member; neither author approved their own PR |
+| 22 (Task 5) | Link Issue #1 / #2 where applicable | partly | PR #9 closes issue #8. PR #1 (follow-up tests in the fork) is **not linked to an issue**: the fork has no issues. The practice issues #1, #2 are linked from PR #3 |
+| 23 (Task 6) | The five review steps | done | tables A and B above, coverage table |
+| 23 (Task 6) | "regression coverage" | done | PR #1 is itself a regression/coverage PR; mutation 119 in PR #9 shows coverage |
+| 26 (Task 9) | Resolve comments, rerun checks, human approval, merge only after the gate | done | PR #9 merged `a91d374`; PR #1 merged `10d41c9` after BKJN1's approval; `npm run check` on `main` passes (`evidence/task06-review/01-main-check.txt`) |
+| 26 (Task 9) | Close or update linked issues, capture final commit history | done | issue #8 closed by PR #9; history in `evidence/task06-review/02-final-commit-history.txt` |
+| 27 | Screenshot of issue tracking and PR conversation | done | PR #9: `screenshots/gh-6-pr9-head.png`, `gh-7-pr9-review.png`; PR #1: `gh-8` to `gh-11`; issue list: `gh-1-issues-list.png` |
+| 27 | Do not invent results for steps not completed | done | gaps are listed in this file (no linked issue for PR #1; resolve state of threads not checked) |
+| 29 | Review decision checklist (issue linked, focused diff, tests pass, questions answered, human approves before merge) | done for PR #9; PR #1 meets all except "issue linked" | see above |
+| 30-32 | Group members, roles, links to PRs and commits; AI tool, name, version, model; public repository; screenshots | done in `REPORT.md` sections 0 and 1 | `REPORT.md` |
+| 32 | "project link (live demo using the publish option) and export" | **not verified**: no live-demo link is recorded in `REPORT.md` | to be added by the author if the project was published |
+| 31-32 | Send screenshots by e-mail to the instructor with the subject "AI-Driven Software Engineering Practice #14", full name and ID; no OneDrive link, WinRAR or ZIP | **not done by Claude** (sending e-mail is the student's action); nothing in the repository uses ZIP or OneDrive | student |
+
+Note on the numbering: the slide asks for "Practice # 14" in the e-mail subject while the lesson is #13; the subject should follow the instructor's wording on slide 31.
+
 ## Notes
 - A first copy of PR B was opened as BKJN1/smart-campus-booking-a5#10 and closed without merge; the review happened on the PR in this repository.
 - Not done on purpose: validation of the current time (0-1440), raised in comment B1 as a possible future rule.
